@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Pavani 🤍</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#fff;
+overflow:hidden;
+color:#111;
+}
+
+.container{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+position:relative;
+}
+
+.card{
+background:white;
+width:90%;
+max-width:650px;
+padding:45px;
+border-radius:25px;
+box-shadow:0 10px 35px rgba(0,0,0,.12);
+text-align:center;
+position:relative;
+z-index:10;
+animation:fade .6s;
+}
+
+h1{
+font-size:34px;
+margin-bottom:20px;
+}
+
+p{
+font-size:20px;
+line-height:1.8;
+margin:18px 0;
+}
+
+button{
+padding:15px 35px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+background:black;
+color:white;
+font-size:18px;
+margin-top:25px;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+.page{
+display:none;
+}
+
+.active{
+display:block;
+}
+
+.buttons{
+display:flex;
+justify-content:center;
+gap:18px;
+margin-top:35px;
+position:relative;
+height:90px;
+}
+
+#noBtn{
+position:absolute;
+left:55%;
+}
+
+.heart{
+position:absolute;
+color:#000;
+opacity:.12;
+animation:float linear infinite;
+user-select:none;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) rotate(0deg);
+}
+100%{
+transform:translateY(-120vh) rotate(360deg);
+}
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<div class="container">
+
+<div class="card">
+
+<div class="page active">
+
+<h1>Hey Pavaniiiiiii avreeee... 🖤🤍</h1>
+
+<p>Nimge ondu special vishaya helbeku...</p>
+
+<button onclick="nextPage()">Nimagagi ond special ide... 🤍➜</button>
+
+</div>
+
+<div class="page">
+
+<h1>One Question...</h1>
+
+<p>Yaake nivu ishtu cute? 🥹🤍</p>
+
+<p>Yaakandre nim smile nodidmele bere yavadru mele concentration iralla. 🤍</p>
+
+<p>Still loading... ⏳😂</p>
+
+<button onclick="nextPage()">Next</button>
+
+</div>
+
+<div class="page">
+
+<h1>Thank You...</h1>
+
+<p>Kaleda kelavu dinagalanna swalpa special madiddakke... Thank you. 🤍</p>
+
+<p>Nim jothe maatadodu nanage nijavaglu tumba ishta. 🖤</p>
+
+<button onclick="nextPage()">Next</button>
+
+</div>
+
+<div class="page">
+
+<h1>Nanu aa person...</h1>
+
+<p>Nim jothe love madbeku, tease madbeku, maatadbeku, care madbeku, swalpa jagala madbeku... matte admele matte nagbeku. 🤍</p>
+
+<p>Nivu happy iddaga, sad iddaga, funny iddaga, angry iddaga... nim ella shades nodbeku anisutte. 🥹</p>
+
+<p>Nivu nannanna interesting person anta helidri... Adre nanage anisutte, nanaginta nivu innu interesting person. 🤍</p>
+
+<p>Everything... Pavani avreeee... sadyakke ishtu. 🤍</p>
+
+<button onclick="nextPage()">Next page hogona... ➜</button>
+
+</div>
+
+<div class="page">
+
+<h1>💌</h1>
+
+<h2 style="margin-top:20px;">Will you go on a Buttermilk Date with me? 🥛🤍</h2>
+
+<p>
+Just you,<br>
+me,<br>
+lots of talking,<br>
+and one glass of buttermilk. 😊
+</p>
+
+<div class="buttons">
+
+<button onclick="yesClicked()">🥛 Yes, let's go!</button>
+
+<button id="noBtn">😂 No</button>
+
+</div>
+
+</div>
+
+<div class="page" id="last">
+
+<h1>Yesss! 😄</h1>
+
+<p>Now we just need to fix the day. 🤍</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const pages=document.querySelectorAll(".page");
+let current=0;
+
+function nextPage(){
+
+pages[current].classList.remove("active");
+current++;
+pages[current].classList.add("active");
+
+}
+
+function yesClicked(){
+
+pages[current].classList.remove("active");
+document.getElementById("last").classList.add("active");
+
+}
+
+const no=document.getElementById("noBtn");
+
+function moveButton(){
+
+const x=Math.random()*350-170;
+const y=Math.random()*120-60;
+
+no.style.transform=`translate(${x}px,${y}px)`;
+
+}
+
+no.addEventListener("mouseenter",moveButton);
+no.addEventListener("touchstart",moveButton);
+no.addEventListener("click",moveButton);
+
+const heartContainer=document.getElementById("hearts");
+
+for(let i=0;i<45;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=Math.random()>0.5?"🖤":"🤍";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(15+Math.random()*25)+"px";
+
+heart.style.animationDuration=(8+Math.random()*8)+"s";
+
+heart.style.animationDelay=Math.random()*8+"s";
+
+heartContainer.appendChild(heart);
+
+}
+
+</script>
+
+</body>
+</html>
